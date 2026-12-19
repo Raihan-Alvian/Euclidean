@@ -1,5 +1,3 @@
-// FPB Euclidean: dua versi yang diukur waktunya, versi berjejak untuk ditampilkan, dan pembentuk input uji.
-
 function fpbIteratif(a, b) {
   while (b !== 0) {
     const sisa = a % b;
@@ -10,7 +8,10 @@ function fpbIteratif(a, b) {
 }
 
 function fpbRekursif(a, b) {
-  return b === 0 ? a : fpbRekursif(b, a % b);
+  if (b === 0) {
+    return a;
+  }
+  return fpbRekursif(b, a % b);
 }
 
 // Tiap langkah: [a, b, a mod b]. Versi rekursif melakukan langkah yang sama ditambah satu panggilan basis saat b = 0.

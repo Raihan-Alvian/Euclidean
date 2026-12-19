@@ -438,10 +438,10 @@ function siapkanPesanan() {
 
     $('isi-pesanan').innerHTML = tampil.length
       ? tampil.map((i) => `<tr>${KOLOM_PESANAN.map((c) => {
-          const v = c.k === 'id' ? P.id.substr(i * 13, 13) : P.kamus[c.k] ? label(c.k, i) : P[c.k][i];
-          const isi = v === null ? '<span class="kosong">–</span>' : c.angka ? c.angka.format(v) : v;
-          return `<td class="${c.angka ? 'num mono-sm' : c.k === 'id' || c.k === 'tanggal' ? 'mono-sm' : 'body-sm'}">${isi}</td>`;
-        }).join('')}</tr>`).join('')
+        const v = c.k === 'id' ? P.id.substr(i * 13, 13) : P.kamus[c.k] ? label(c.k, i) : P[c.k][i];
+        const isi = v === null ? '<span class="kosong">–</span>' : c.angka ? c.angka.format(v) : v;
+        return `<td class="${c.angka ? 'num mono-sm' : c.k === 'id' || c.k === 'tanggal' ? 'mono-sm' : 'body-sm'}">${isi}</td>`;
+      }).join('')}</tr>`).join('')
       : `<tr><td colspan="${KOLOM_PESANAN.length}" class="empty-row">Tidak ada pesanan yang cocok dengan filter ini. Ubah kata kunci atau pilihan, atau tekan Reset filter.</td></tr>`;
 
     let ringkas = `Menampilkan ${fmt.format(tampil.length)} dari ${fmt.format(cocok.length)} pesanan yang cocok (total ${fmt.format(total)}).`;

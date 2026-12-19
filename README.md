@@ -44,28 +44,14 @@ pada browser dan perangkat.
 
 ```
 index.html, dataset.html, analisis.html
-assets/css/style.css       Stylesheet
-assets/js/algoritma.js     FPB iteratif dan rekursif, jejak langkah, kapasitas, pembentuk operan
-assets/js/app.js           Logika halaman eksperimen dan dataset
-assets/fonts/              Font lokal
-data/amazon_delivery.csv   Data sumber
-data/data.js, pesanan.js   Dibuat otomatis dari CSV
-scripts/build-data.mjs     Pembuat data/*.js
-tests/test.js              Uji algoritma
-```
-
-## Perintah
-
-Membuat ulang data dari CSV (butuh Node.js):
-
-```
-node scripts/build-data.mjs
-```
-
-Menjalankan uji algoritma:
-
-```
-node tests/test.js
+assets/css/style.css            Stylesheet
+assets/js/algoritma.js          FPB iteratif dan rekursif, jejak langkah, kapasitas, pembentuk operan
+assets/js/app.js                Logika halaman eksperimen dan dataset
+assets/fonts/                   Font lokal
+data/amazon_delivery.csv        Data sumber
+data/data.js, pesanan.js        Dibuat otomatis dari CSV
+scripts/build-data.mjs          Pembuat data/*.js
+tests/test.js                   Uji algoritma
 ```
 
 ## Sumber data

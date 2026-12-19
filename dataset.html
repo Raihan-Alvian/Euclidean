@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset Rute · AKA Lab Euclidean FPB</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand"><span class="icon" aria-hidden="true">functions</span><span
+            class="title-md">AKA · Lab Euclidean</span></a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="index.html" class="label-lg">Eksperimen</a>
+          <a href="dataset.html" class="label-lg" aria-current="page">Dataset Rute</a>
+          <a href="analisis.html" class="label-lg">Analisis<span class="long-label">&nbsp;Kompleksitas</span></a>
+        </nav>
+      </div>
+      <span class="dataset-badge label-sm"><span class="icon" aria-hidden="true">local_shipping</span>Amazon Delivery
+        Dataset</span>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="page-head">
+      <div>
+        <h1 class="headline-lg">Studi Kasus Rasio Kapasitas Rute</h1>
+        <p class="variant">
+          Pasangan rute pengiriman dari Amazon Delivery Dataset (Kaggle) yang rasio kapasitasnya disederhanakan dengan
+          Algoritma Euclidean. Rute adalah kombinasi kolom Area dan Vehicle; kapasitas adalah jumlah pesanan rute itu
+          dari <a href="#pesanan"><span data-jumlah-pesanan>…</span> pesanan</a> yang datanya bisa dilihat di bawah.
+        </p>
+      </div>
+      <a href="index.html" class="btn-outline label-lg"><span class="icon" aria-hidden="true">arrow_back</span>Kembali
+        ke eksperimen</a>
+    </section>
+
+    <p id="galat-data" class="state is-error" role="alert" hidden>
+      <strong>data/data.js tidak ditemukan.</strong>
+      <span>Jalankan <code>node scripts/build-data.mjs</code> di folder ini, lalu muat ulang halaman.</span>
+    </p>
+    <noscript>
+      <p class="state is-error"><strong>Halaman ini butuh JavaScript.</strong></p>
+    </noscript>
+
+    <div class="grid grid-8-4">
+      <section class="card" aria-labelledby="daftar-judul">
+        <header class="card-head">
+          <h2 id="daftar-judul" class="title-md">Daftar Pasangan Rute Pengiriman</h2>
+          <div class="field search">
+            <label for="cari" class="label-sm variant">Cari pasangan rute</label>
+            <div class="search-box">
+              <span class="icon" aria-hidden="true">search</span>
+              <input id="cari" class="input body-sm" type="search" placeholder="Area atau armada, misalnya urban"
+                autocomplete="off">
+            </div>
+          </div>
+        </header>
+        <p id="jumlah-pasangan" class="body-sm variant" aria-live="polite"></p>
+        <div class="table-box scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col" class="label-sm variant">Pasangan rute (A, B)</th>
+                <th scope="col" class="label-sm variant num">Kapasitas (a : b)</th>
+                <th scope="col" class="label-sm variant num">FPB</th>
+                <th scope="col" class="label-sm variant num">Rasio Akhir</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-rute"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card sticky" aria-labelledby="inspeksi-judul">
+        <header class="card-head">
+          <h2 id="inspeksi-judul" class="title-md">Inspeksi Langkah Euclidean</h2>
+        </header>
+        <p id="inspeksi-id" class="mono-sm c-primary">–</p>
+        <p class="body-sm variant">Pilih baris pada tabel untuk melihat proses pembagian modulo hingga sisa bernilai
+          nol.</p>
+        <div class="result-box" aria-live="polite">
+          <div><span class="label-sm variant">FPB Ditemukan</span><span id="inspeksi-fpb"
+              class="mono-md c-primary">–</span></div>
+          <div><span class="label-sm variant">Rasio Sederhana</span><span id="inspeksi-rasio"
+              class="mono-md c-secondary">–</span></div>
+        </div>
+        <div class="field">
+          <span class="label-sm variant">Tahapan Modulo</span>
+          <div id="inspeksi-jejak" class="trace mono-sm"></div>
+          <p id="inspeksi-langkah" class="body-sm hint"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="pesanan" class="card" aria-labelledby="pesanan-judul">
+      <header class="card-head">
+        <div>
+          <h2 id="pesanan-judul" class="title-md">Data Pesanan Amazon Delivery</h2>
+          <span class="body-sm variant">Baris asli dari amazon_delivery.csv. Kapasitas rute di atas adalah jumlah baris
+            per Area dan Kendaraan.</span>
+        </div>
+        <button type="button" id="reset-pesanan" class="btn-outline label-lg">Reset filter</button>
+      </header>
+      <form id="form-pesanan" class="filters" novalidate>
+        <div class="field f-cari">
+          <label for="cari-pesanan" class="label-sm variant">Cari Order ID atau kategori</label>
+          <div class="search-box">
+            <span class="icon" aria-hidden="true">search</span>
+            <input id="cari-pesanan" class="input body-sm" type="search" placeholder="Misalnya ialx atau Books"
+              autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-area" class="label-sm variant">Area</label>
+          <select id="f-area" class="input body-sm"></select>
+        </div>
+        <div class="field">
+          <label for="f-kendaraan" class="label-sm variant">Kendaraan</label>
+          <select id="f-kendaraan" class="input body-sm"></select>
+        </div>
+        <div class="field">
+          <label for="f-cuaca" class="label-sm variant">Cuaca</label>
+          <select id="f-cuaca" class="input body-sm"></select>
+        </div>
+        <div class="field">
+          <label for="f-n" class="label-sm variant">Tampilkan N baris teratas</label>
+          <input id="f-n" class="input mono-md" type="number" min="1" max="1000" step="1" value="20" inputmode="numeric"
+            aria-describedby="f-n-galat">
+        </div>
+      </form>
+      <p id="f-n-galat" class="body-sm error-text" hidden></p>
+      <p id="ringkas-pesanan" class="body-sm variant" aria-live="polite"></p>
+      <div id="galat-pesanan" class="state is-error" role="alert" hidden>
+        <strong>data/pesanan.js tidak ditemukan.</strong>
+        <span>Jalankan <code>node scripts/build-data.mjs</code> di folder ini, lalu muat ulang halaman.</span>
+      </div>
+      <div id="kotak-pesanan" class="table-box scroll">
+        <table class="table rapat">
+          <thead>
+            <tr id="kepala-pesanan"></tr>
+          </thead>
+          <tbody id="isi-pesanan"></tbody>
+        </table>
+      </div>
+      <p class="body-sm note">
+        Klik judul kolom untuk mengurutkan, lalu N baris teratas yang ditampilkan. Jarak adalah jarak garis lurus dari
+        koordinat toko ke koordinat tujuan (rumus haversine); ditulis “–” untuk <span id="jarak-kosong">…</span> pesanan
+        yang koordinat tokonya 0 atau negatif di dataset. Cuaca, lalu lintas, dan rating yang kosong di CSV juga ditulis
+        “–”.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="body-sm variant">CII2C2 Analisis Kompleksitas Algoritma · Topik 8: FPB Euclidean</span>
+      <a class="mono-sm"
+        href="https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset">kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset</a>
+    </div>
+  </footer>
+
+  <script src="data/data.js"></script>
+  <script src="data/pesanan.js"></script>
+  <script src="assets/js/algoritma.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

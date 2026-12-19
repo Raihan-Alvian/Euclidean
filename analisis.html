@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Kompleksitas · AKA Lab Euclidean FPB</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand"><span class="icon" aria-hidden="true">functions</span><span
+            class="title-md">AKA · Lab Euclidean</span></a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="index.html" class="label-lg">Eksperimen</a>
+          <a href="dataset.html" class="label-lg">Dataset Rute</a>
+          <a href="analisis.html" class="label-lg" aria-current="page">Analisis<span
+              class="long-label">&nbsp;Kompleksitas</span></a>
+        </nav>
+      </div>
+      <span class="dataset-badge label-sm"><span class="icon" aria-hidden="true">local_shipping</span>Amazon Delivery
+        Dataset</span>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="page-head">
+      <div>
+        <h1 class="headline-lg">Analisis Kompleksitas Asimtotik</h1>
+        <p class="variant">Perbandingan implementasi, kompleksitas waktu, dan kompleksitas ruang antara Algoritma
+          Euclidean Iteratif dan Rekursif.</p>
+      </div>
+      <a href="index.html" class="btn-outline label-lg"><span class="icon" aria-hidden="true">arrow_back</span>Kembali
+        ke eksperimen</a>
+    </section>
+
+    <section class="grid grid-2" aria-label="Perbandingan implementasi">
+      <article class="card">
+        <header class="card-head">
+          <h2 class="title-md c-primary">Pendekatan Iteratif</h2>
+          <span class="mono-sm variant">Ruang: O(1)</span>
+        </header>
+        <pre class="code">function fpbIteratif(a, b):
+  while b != 0:
+    sisa = a mod b
+    a = b
+    b = sisa
+  return a</pre>
+        <p class="body-sm variant">
+          Memakai perulangan <code>while</code> dengan variabel yang jumlahnya tetap. Tidak ada frame baru di call
+          stack,
+          sehingga memori tetap O(1) dan tidak ada biaya pemanggilan fungsi di setiap langkah.
+        </p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <h2 class="title-md c-secondary">Pendekatan Rekursif</h2>
+          <span class="mono-sm variant">Ruang: O(log(min(a, b)))</span>
+        </header>
+        <pre class="code">function fpbRekursif(a, b):
+  if b == 0:
+    return a
+  return fpbRekursif(b, a mod b)</pre>
+        <p class="body-sm variant">
+          Menulis ulang definisi matematis FPB(a, b) = FPB(b, a mod b) secara langsung. Setiap pemanggilan menambah satu
+          frame di call stack hingga kondisi basis <code>b == 0</code> tercapai.
+        </p>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="ringkasan-judul">
+      <header class="card-head">
+        <h2 id="ringkasan-judul" class="title-md">Ringkasan Efisiensi Asimtotik</h2>
+        <span class="body-sm variant">Kasus terburuk: pasangan bilangan Fibonacci berurutan</span>
+      </header>
+      <div class="table-box">
+        <table class="table wrap">
+          <thead>
+            <tr>
+              <th scope="col" class="label-sm variant">Aspek Analisis</th>
+              <th scope="col" class="label-sm c-primary">Euclidean Iteratif</th>
+              <th scope="col" class="label-sm c-secondary">Euclidean Rekursif</th>
+            </tr>
+          </thead>
+          <tbody class="body-sm">
+            <tr>
+              <th scope="row">Kompleksitas waktu (terburuk)</th>
+              <td class="mono-sm">O(log(min(a, b)))</td>
+              <td class="mono-sm">O(log(min(a, b)))</td>
+            </tr>
+            <tr>
+              <th scope="row">Kompleksitas waktu (terbaik)</th>
+              <td><span class="mono-sm">O(1)</span>, saat b membagi habis a</td>
+              <td><span class="mono-sm">O(1)</span>, saat b membagi habis a</td>
+            </tr>
+            <tr>
+              <th scope="row">Batas jumlah langkah</th>
+              <td>Paling banyak 5 × banyak digit min(a, b) (teorema Lamé)</td>
+              <td>Sama, ditambah 1 pemanggilan untuk kasus basis</td>
+            </tr>
+            <tr>
+              <th scope="row">Kompleksitas ruang</th>
+              <td class="mono-sm">O(1)</td>
+              <td><span class="mono-sm">O(log(min(a, b)))</span> frame call stack</td>
+            </tr>
+            <tr>
+              <th scope="row">Overhead eksekusi</th>
+              <td class="variant">Rendah: hanya assignment variabel</td>
+              <td class="variant">Lebih tinggi: satu pemanggilan fungsi per langkah</td>
+            </tr>
+            <tr>
+              <th scope="row">Untuk studi kasus logistik</th>
+              <td class="variant">Pilihan utama saat memproses banyak pasangan rute sekaligus</td>
+              <td class="variant">Cocok untuk menjelaskan definisi matematis; kedalaman rekursinya kecil sehingga tetap
+                aman untuk kapasitas rute di dataset</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="body-sm variant">CII2C2 Analisis Kompleksitas Algoritma · Topik 8: FPB Euclidean</span>
+      <a class="mono-sm"
+        href="https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset">kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset</a>
+    </div>
+  </footer>
+</body>
+
+</html>

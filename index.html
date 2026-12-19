@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eksperimen Utama · AKA Lab Euclidean FPB</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand"><span class="icon" aria-hidden="true">functions</span><span
+            class="title-md">AKA · Lab Euclidean</span></a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="index.html" class="label-lg" aria-current="page">Eksperimen</a>
+          <a href="dataset.html" class="label-lg">Dataset Rute</a>
+          <a href="analisis.html" class="label-lg">Analisis<span class="long-label">&nbsp;Kompleksitas</span></a>
+        </nav>
+      </div>
+      <span class="dataset-badge label-sm"><span class="icon" aria-hidden="true">local_shipping</span>Amazon Delivery
+        Dataset</span>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="page-head">
+      <div>
+        <h1 class="headline-lg">Uji Perbandingan FPB Algoritma Euclidean</h1>
+        <p class="variant">Evaluasi waktu eksekusi metode iteratif dan rekursif untuk menyederhanakan rasio kapasitas
+          pengiriman antar rute pada Amazon Delivery Dataset.</p>
+      </div>
+      <div class="chip-static"><span class="label-sm variant">Kompleksitas waktu:</span><span
+          class="mono-sm c-primary">O(log(min(a, b)))</span></div>
+    </section>
+
+    <p id="galat-data" class="state is-error" role="alert" hidden>
+      <strong>data/data.js tidak ditemukan.</strong>
+      <span>Jalankan <code>node scripts/build-data.mjs</code> di folder ini, lalu muat ulang halaman.</span>
+    </p>
+    <noscript>
+      <p class="state is-error"><strong>Halaman ini butuh JavaScript.</strong></p>
+    </noscript>
+
+    <div class="grid grid-4-8">
+      <div class="stack">
+        <form id="form-uji" class="card" novalidate>
+          <header class="card-head">
+            <h2 class="title-md">Parameter Eksperimen</h2>
+            <span id="status" class="mono-sm variant" role="status">Siap</span>
+          </header>
+
+          <fieldset class="field">
+            <legend class="label-sm variant">Mode Algoritma</legend>
+            <div class="seg label-lg">
+              <label><input type="radio" name="mode" value="keduanya" checked>Keduanya</label>
+              <label><input type="radio" name="mode" value="iteratif">Iteratif</label>
+              <label><input type="radio" name="mode" value="rekursif">Rekursif</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="label-sm variant">Skenario Masukan</legend>
+            <div class="seg label-lg">
+              <label><input type="radio" name="skenario" value="data" checked>Data rute</label>
+              <label><input type="radio" name="skenario" value="terbaik">Terbaik</label>
+              <label><input type="radio" name="skenario" value="terburuk">Terburuk</label>
+            </div>
+            <p id="skenario-info" class="body-sm hint"></p>
+          </fieldset>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="n" class="label-sm variant">Ukuran Masukan (N)</label>
+              <output id="n-tampil" for="n" class="mono-md c-primary">1.000</output>
+            </div>
+            <input id="n" type="range" min="10" max="10000" step="10" value="1000" aria-describedby="n-info">
+            <div class="chips mono-sm" role="group" aria-label="Pilihan cepat N">
+              <button type="button" class="chip" data-n="10">10</button>
+              <button type="button" class="chip" data-n="100">100</button>
+              <button type="button" class="chip" data-n="1000">1.000</button>
+              <button type="button" class="chip" data-n="5000">5.000</button>
+              <button type="button" class="chip" data-n="10000">10.000</button>
+            </div>
+            <p id="n-info" class="body-sm hint">Diuji bersama N = 10, 100, 500, 1.000, 2.500, 5.000, dan 10.000. Baris N
+              disorot di tabel.</p>
+          </div>
+
+          <button id="tombol-uji" type="submit" class="btn label-lg"><span class="icon"
+              aria-hidden="true">play_arrow</span>Jalankan uji benchmark</button>
+        </form>
+
+        <section class="card" aria-labelledby="sim-judul">
+          <header class="card-head">
+            <h2 id="sim-judul" class="title-md">Simulasi Rasio Rute</h2>
+            <a href="dataset.html" class="label-sm">Lihat dataset</a>
+          </header>
+          <div class="two">
+            <div class="field">
+              <label for="kap-a" class="label-sm variant">Kapasitas rute A (pesanan)</label>
+              <input id="kap-a" class="input mono-md" type="text" inputmode="numeric" autocomplete="off"
+                aria-describedby="sim-galat">
+            </div>
+            <div class="field">
+              <label for="kap-b" class="label-sm variant">Kapasitas rute B (pesanan)</label>
+              <input id="kap-b" class="input mono-md" type="text" inputmode="numeric" autocomplete="off"
+                aria-describedby="sim-galat">
+            </div>
+          </div>
+          <p id="sim-galat" class="body-sm error-text" hidden></p>
+          <div class="result-box" aria-live="polite">
+            <div><span class="label-sm variant">FPB (GCD)</span><span id="sim-fpb" class="mono-md c-primary">–</span>
+            </div>
+            <div><span class="label-sm variant">Rasio Sederhana</span><span id="sim-rasio" class="mono-md">–</span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label-sm variant">Jejak Langkah Modulo</span>
+            <div id="sim-jejak" class="trace mono-sm"></div>
+            <p id="sim-langkah" class="body-sm hint"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="grafik-judul">
+          <header class="card-head">
+            <div>
+              <h2 id="grafik-judul" class="title-md">Grafik Perbandingan Waktu Eksekusi</h2>
+              <span class="body-sm variant">Waktu rata-rata per pemanggilan FPB (ns) terhadap ukuran masukan N</span>
+            </div>
+            <div id="legenda" class="legend label-sm"></div>
+          </header>
+          <div id="grafik-state" class="state">
+            <strong>Belum ada pengukuran</strong>
+            <span>Atur parameter di kiri, lalu tekan Jalankan uji benchmark.</span>
+          </div>
+          <div id="wadah-grafik" class="chart" hidden>
+            <svg id="grafik" role="img"
+              aria-label="Grafik garis waktu eksekusi iteratif dan rekursif. Angka lengkap ada di tabel perbandingan."></svg>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <label class="check label-sm variant"><input type="checkbox" id="sumbu-log"> Sumbu N skala logaritmik</label>
+        </section>
+
+        <section class="card" aria-labelledby="tabel-judul">
+          <header class="card-head">
+            <h2 id="tabel-judul" class="title-md">Tabel Perbandingan Running Time</h2>
+            <span id="tabel-ringkas" class="body-sm variant">Belum ada pengukuran</span>
+          </header>
+          <div class="table-box">
+            <table class="table">
+              <thead id="tabel-kepala"></thead>
+              <tbody id="tabel-isi">
+                <tr>
+                  <td class="empty-row">Belum ada pengukuran. Tekan Jalankan uji benchmark untuk mengisi tabel.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="body-sm note">
+            Tiap angka adalah median dari 5 pengukuran. Satu pengukuran mengulang semua pasangan masukan minimal 20 ms,
+            lalu total waktu dibagi jumlah pemanggilan. Rata-rata langkah adalah jumlah putaran loop per pasangan; versi
+            rekursif membuat satu pemanggilan lagi untuk kasus basis. Hasil bergantung pada browser dan perangkat.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="body-sm variant">CII2C2 Analisis Kompleksitas Algoritma · Topik 8: FPB Euclidean</span>
+      <a class="mono-sm"
+        href="https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset">kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset</a>
+    </div>
+  </footer>
+
+  <script src="data/data.js"></script>
+  <script src="assets/js/algoritma.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
